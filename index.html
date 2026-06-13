@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S. — TradingMouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scanline + vignette overlays for that holographic CRT feel -->
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <div class="hud">
+    <!-- ===================== TOP BAR ===================== -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◢◤</span>
+        <span class="brand-text">J.A.R.V.I.S<span class="brand-sub">// TradingMouse OS</span></span>
+      </div>
+      <nav class="topnav" id="topnav">
+        <button class="active">OVERVIEW</button>
+        <button>MARKETS</button>
+        <button>PORTFOLIO</button>
+        <button>SIGNALS</button>
+        <button>SYSTEM</button>
+      </nav>
+      <div class="mission-clock">
+        <div class="clock-label">MISSION TIME</div>
+        <div class="clock-value" id="missionClock">00:00:00.00</div>
+        <div class="clock-meta" id="clockMeta">SYNC // ONLINE</div>
+      </div>
+    </header>
+
+    <!-- ===================== MAIN GRID ===================== -->
+    <main class="grid">
+      <!-- LEFT COLUMN -->
+      <section class="col col-left">
+        <div class="panel" id="sysPanel">
+          <div class="panel-head"><span>SYSTEM STATUS</span><span class="dot"></span></div>
+          <ul class="readout" id="sysReadout"></ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>CORE DIAGNOSTICS</span><span class="dot"></span></div>
+          <div class="bars" id="diagBars"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>DATA STREAM</span><span class="dot"></span></div>
+          <div class="stream" id="dataStream"></div>
+        </div>
+      </section>
+
+      <!-- CENTER COLUMN -->
+      <section class="col col-center">
+        <div class="reactor-wrap">
+          <canvas id="reactor"></canvas>
+          <div class="reactor-rings">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <div class="ring-ticks" id="ringTicks"></div>
+          </div>
+          <div class="reactor-center">
+            <div class="reactor-title">ARC CORE</div>
+            <div class="reactor-pct" id="corePct">98.6%</div>
+            <div class="reactor-status">OUTPUT NOMINAL</div>
+          </div>
+        </div>
+
+        <div class="ticker-strip" id="tickerStrip"></div>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <section class="col col-right">
+        <div class="panel">
+          <div class="panel-head"><span>TACTICAL RADAR</span><span class="dot"></span></div>
+          <div class="radar-wrap">
+            <canvas id="radar"></canvas>
+          </div>
+          <div class="radar-legend" id="radarLegend"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>MARKET WAVEFORM</span><span class="dot"></span></div>
+          <canvas id="waveform" class="waveform"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span>THREAT / VOLATILITY</span><span class="dot"></span></div>
+          <div class="gauge" id="volGauge">
+            <div class="gauge-fill" id="volFill"></div>
+            <div class="gauge-label" id="volLabel">VIX 14.2 // LOW</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== BOTTOM PANEL ===================== -->
+    <footer class="bottombar">
+      <div class="account-card">
+        <div class="account-head">ACCOUNT BALANCE</div>
+        <div class="account-figures">
+          <div class="fig fig-main">
+            <span class="fig-label">EQUITY</span>
+            <span class="fig-val" id="figEquity">$130,000</span>
+          </div>
+          <div class="fig">
+            <span class="fig-label">AVAILABLE</span>
+            <span class="fig-val" id="figAvail">$24,479</span>
+          </div>
+          <div class="fig">
+            <span class="fig-label">P/L TODAY</span>
+            <span class="fig-val pnl-up" id="figPnl">+$13,330</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="positions">
+        <div class="account-head">OPEN POSITIONS</div>
+        <div class="pos-list" id="posList"></div>
+      </div>
+
+      <div class="command-line">
+        <div class="account-head">JARVIS CONSOLE</div>
+        <div class="console" id="console"></div>
+        <div class="console-input">
+          <span class="prompt">&gt;</span>
+          <input id="cmdInput" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="type a command (try: help)" />
+          <span class="caret"></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="jarvis.js"></script>
+</body>
+</html>
